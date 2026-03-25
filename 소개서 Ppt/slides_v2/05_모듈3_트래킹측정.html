@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모듈 3-1 - AEO/GEO 트래킹 측정 구조</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --primary: #2C67F6;
+    --primary-dark: #1E4FD4;
+    --primary-light: #5A8BF8;
+    --sub-blue: #DEE8FB;
+    --sub-green: #62CD94;
+    --sub-green-light: #E8F8F0;
+    --text-black: #111111;
+    --text-dark: #2a2a2a;
+    --text-mid: #555555;
+    --text-gray: #888888;
+    --text-light: #bbbbbb;
+    --border: #e5e5e5;
+    --bg-light: #F5F8FF;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    background: #e8e8e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-black);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+
+  /* 헤더 */
+  .header {
+    padding: 28px 56px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .module-badge {
+    display: inline-block;
+    background: var(--sub-blue);
+    color: var(--primary);
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--text-black);
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-gray);
+    font-weight: 300;
+  }
+
+  /* 메인 콘텐츠 */
+  .content {
+    display: flex;
+    gap: 24px;
+    padding: 14px 56px 0;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+  }
+
+  /* 왼쪽 패널 */
+  .left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .section-card {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .title-primary { color: var(--primary); }
+
+  .s-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+
+  .icon-blue { background: var(--sub-blue); }
+
+  /* 측정 항목 카드들 */
+  .measure-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .measure-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg-light);
+    border-radius: 12px;
+  }
+
+  .measure-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--sub-blue);
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .measure-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    padding-top: 2px;
+  }
+
+  /* 오른쪽 패널 */
+  .right-panel {
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* 4개 지표 그리드 */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 10px 10px;
+    background: var(--bg-light);
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .metric-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    min-width: 10px;
+  }
+
+  .md-blue { background: var(--primary); }
+  .md-green { background: var(--sub-green); }
+  .md-amber { background: #FFAA00; }
+  .md-pink { background: #FF6B9D; }
+
+  .metric-info {}
+
+  .metric-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+  }
+
+  .metric-desc {
+    font-size: 12px;
+    color: var(--text-gray);
+    line-height: 1.4;
+  }
+
+  /* AI 플랫폼 특성 */
+  .title-green { color: var(--sub-green); }
+  .icon-green { background: var(--sub-green-light); }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .platform-card {
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+  }
+
+  .platform-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+  }
+
+  .platform-desc {
+    font-size: 10px;
+    color: var(--text-gray);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .platform-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  /* 이중 측정 구조 */
+  .dual-measure {
+    padding: 10px 14px;
+  }
+
+  .dual-measure .section-title {
+    margin-bottom: 6px;
+  }
+
+  .dual-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dual-item {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--sub-blue);
+    border: 1px solid rgba(44,103,246,0.15);
+    text-align: center;
+  }
+
+  .dual-result {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--primary);
+    text-align: center;
+  }
+
+  .dual-result .dual-label {
+    color: #fff;
+  }
+
+  .dual-result .dual-desc {
+    color: rgba(255,255,255,0.8);
+  }
+
+  .dual-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 2px;
+  }
+
+  .dual-desc {
+    font-size: 10px;
+    color: var(--text-gray);
+  }
+
+  .dual-plus, .dual-arrow {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-light);
+    min-width: 16px;
+    text-align: center;
+  }
+
+  .tag-stable { background: var(--sub-green-light); color: var(--sub-green); }
+  .tag-volatile { background: #FFF3E0; color: #E68A00; }
+  .tag-fast { background: #E8F0FE; color: var(--primary); }
+  .tag-seo { background: #FDE8EF; color: #D4477A; }
+
+  /* 푸터 */
+  .footer-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--sub-green));
+    flex-shrink: 0;
+  }
+
+  .footer {
+    padding: 10px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .footer-left {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .footer-right {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="header">
+    <div class="module-badge">Module 3-1</div>
+    <div class="title">AEO/GEO 트래킹 측정 구조</div>
+    <div class="subtitle">부정적/부정확한 AI 답변을 발견하고, 콘텐츠를 통해 개선 추적</div>
+  </div>
+
+  <div class="content">
+    <!-- 왼쪽: 측정 구조 -->
+    <div class="left-panel">
+      <div class="section-card" style="flex:1;">
+        <div class="section-title title-primary"><span class="s-icon icon-blue">📐</span> 측정 구조</div>
+        <div class="measure-cards">
+          <div class="measure-card">
+            <div class="measure-label">측정 대상</div>
+            <div class="measure-text">모듈 1 검수 완료 프롬프트 200~500개, 동일 프롬프트로 검색엔진 + AI 동시 측정</div>
+          </div>
+          <div class="measure-card">
+            <div class="measure-label">측정 방식</div>
+            <div class="measure-text">노출 확률 산정 (0%/33%/67%/100%) → 검수 완료일부터 기준선 측정 시작</div>
+          </div>
+          <div class="measure-card">
+            <div class="measure-label">측정 주기</div>
+            <div class="measure-text">기본 주 2회 측정, 프롬프트별 On/Off 및 주기 변경 가능</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title title-primary"><span class="s-icon icon-blue">📊</span> 4개 핵심 지표</div>
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-dot md-blue"></div>
+            <div class="metric-info">
+              <div class="metric-name">브랜드 노출</div>
+              <div class="metric-desc">AI 답변 내 고객사 언급</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-dot md-green"></div>
+            <div class="metric-info">
+              <div class="metric-name">사이트 노출</div>
+              <div class="metric-desc">출처에 공식 사이트 인용</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-dot md-amber"></div>
+            <div class="metric-info">
+              <div class="metric-name">경쟁사 노출</div>
+              <div class="metric-desc">경쟁사 언급 여부</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-dot md-pink"></div>
+            <div class="metric-info">
+              <div class="metric-name">언급 순서</div>
+              <div class="metric-desc">답변 내 등장 순서</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-card dual-measure">
+        <div class="section-title title-primary"><span class="s-icon icon-blue">🔗</span> 이중 측정 구조 — 매드업 차별점</div>
+        <div class="dual-row">
+          <div class="dual-item">
+            <div class="dual-label">AI Referrer 직접 추적</div>
+            <div class="dual-desc">커버리지 40~60%</div>
+          </div>
+          <div class="dual-plus">+</div>
+          <div class="dual-item">
+            <div class="dual-label">GEO 블로그 UTM 경유</div>
+            <div class="dual-desc">커버리지 ~100%</div>
+          </div>
+          <div class="dual-arrow">→</div>
+          <div class="dual-result">
+            <div class="dual-label">AI 유입 전환</div>
+            <div class="dual-desc">약 70~85% 포착</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 오른쪽: AI 플랫폼 특성만 -->
+    <div class="right-panel">
+
+      <div class="section-card" style="flex:1;">
+        <div class="section-title title-green"><span class="s-icon icon-green">🤖</span> AI 플랫폼별 측정 특성</div>
+        <div class="platform-grid">
+          <div class="platform-card">
+            <div class="platform-name">Gemini / Claude</div>
+            <div class="platform-desc">변동성 낮음 — 콘텐츠 발행 전후 비교로 개선 효과 측정에 적합</div>
+            <div class="platform-tag tag-stable">개선 효과 측정</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-name">ChatGPT / Perplexity</div>
+            <div class="platform-desc">변동성 높음 — 토픽 클러스터 단위 평균으로 추이 판단</div>
+            <div class="platform-tag tag-volatile">클러스터 평균</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-name">Perplexity</div>
+            <div class="platform-desc">블로그 출처에 가장 민감 — GEO 콘텐츠 효과가 가장 빨리 나타남</div>
+            <div class="platform-tag tag-fast">GEO 효과 최우선</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-name">Google AIO</div>
+            <div class="platform-desc">도메인 권위 기반 인용 — SEO 구조 최적화가 핵심</div>
+            <div class="platform-tag tag-seo">SEO 구조 핵심</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">AEO/GEO 대시보드 솔루션</div>
+    <div class="footer-right">madup</div>
+  </div>
+  <div class="footer-bar"></div>
+</div>
+</body>
+</html>

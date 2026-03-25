@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>투입 인원 + 확장 로드맵</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --primary: #2C67F6;
+    --primary-dark: #1E4FD4;
+    --primary-light: #5A8BF8;
+    --sub-blue: #DEE8FB;
+    --sub-green: #62CD94;
+    --sub-green-light: #E8F8F0;
+    --text-black: #111111;
+    --text-dark: #2a2a2a;
+    --text-mid: #555555;
+    --text-gray: #888888;
+    --text-light: #bbbbbb;
+    --border: #e5e5e5;
+    --bg-light: #F5F8FF;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    background: #e8e8e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-black);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+
+  /* 헤더 */
+  .header {
+    padding: 36px 56px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .module-badge {
+    display: inline-block;
+    background: var(--sub-blue);
+    color: var(--primary);
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--text-black);
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--text-gray);
+    font-weight: 300;
+  }
+
+  /* 메인 콘텐츠 */
+  .content {
+    display: flex;
+    gap: 32px;
+    padding: 28px 56px 0;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+  }
+
+  /* 왼쪽 패널 */
+  .left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .section-card {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .title-primary { color: var(--primary); }
+  .title-green { color: var(--sub-green); }
+  .title-orange { color: #E68A00; }
+
+  .s-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+
+  .icon-blue { background: var(--sub-blue); }
+  .icon-green { background: var(--sub-green-light); }
+  .icon-orange { background: #FFF3E0; }
+
+  /* 투입 인원 카드 */
+  .team-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .team-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+  }
+
+  .team-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .team-info { flex: 1; }
+
+  .team-role {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .team-desc {
+    font-size: 13px;
+    color: var(--text-gray);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  /* 오른쪽 패널 */
+  .right-panel {
+    width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* 확장 로드맵 - 가로 타임라인 */
+  .roadmap-container {
+    position: relative;
+    padding-top: 10px;
+  }
+
+  .roadmap-line {
+    position: absolute;
+    top: 36px;
+    left: 40px;
+    right: 40px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--sub-green), #E68A00);
+    border-radius: 2px;
+    z-index: 0;
+  }
+
+  .roadmap-phases {
+    display: flex;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .rm-phase {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .rm-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    margin: 16px auto 14px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px currentColor;
+  }
+
+  .rm-dot-blue { background: var(--primary); color: var(--primary); }
+  .rm-dot-green { background: var(--sub-green); color: var(--sub-green); }
+  .rm-dot-orange { background: #E68A00; color: #E68A00; }
+
+  .rm-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .rm-label-blue { color: var(--primary); }
+  .rm-label-green { color: #2a9d5c; }
+  .rm-label-orange { color: #D4890A; }
+
+  .rm-period {
+    font-size: 12px;
+    color: var(--text-gray);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .rm-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+    border: 1px solid #f0f0f0;
+    min-height: 160px;
+  }
+
+  .rm-card-blue { background: var(--bg-light); border-color: rgba(44,103,246,0.15); }
+  .rm-card-green { background: var(--sub-green-light); border-color: rgba(98,205,148,0.25); }
+  .rm-card-orange { background: #FFF8F0; border-color: rgba(230,138,0,0.15); }
+
+  .rm-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+
+  .rm-desc {
+    font-size: 11px;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    word-break: keep-all;
+  }
+
+  .rm-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .tag-current { background: var(--sub-blue); color: var(--primary); }
+  .tag-expand { background: rgba(98,205,148,0.2); color: #2a9d5c; }
+  .tag-full { background: #FFE8C8; color: #D4890A; }
+
+  /* 푸터 */
+  .footer-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--sub-green));
+    flex-shrink: 0;
+  }
+
+  .footer {
+    padding: 14px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .footer-left {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .footer-right {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="header">
+    <div class="module-badge">PoC PROPOSAL</div>
+    <div class="title">투입 인원 + 확장 로드맵</div>
+    <div class="subtitle">전문 3인 투입, 단계적 보종 확대 전략</div>
+  </div>
+
+  <div class="content">
+    <!-- 왼쪽: 투입 인원 3명 -->
+    <div class="left-panel">
+      <div class="section-card" style="flex:1;">
+        <div class="section-title title-green"><span class="s-icon icon-green">&#x1F465;</span> 전문 투입 인원 (3명)</div>
+        <div class="team-cards">
+          <div class="team-card">
+            <div class="team-icon icon-blue">&#x1F3AF;</div>
+            <div class="team-info">
+              <div class="team-role">GEO 전략 PM</div>
+              <div class="team-desc">프로젝트 총괄, 전략 수립<br>성과 리포팅, 클라이언트 소통</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-icon icon-green">&#x1F4BB;</div>
+            <div class="team-info">
+              <div class="team-role">기술 SEO & 데이터 분석가</div>
+              <div class="team-desc">기술 최적화, 답변 수집/분류 시스템 개발<br>대시보드 구축 및 운영</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-icon icon-orange">&#x270D;</div>
+            <div class="team-info">
+              <div class="team-role">SEO/GEO 전문 콘텐츠 마케터</div>
+              <div class="team-desc">구조화 콘텐츠 제작, 심의 대응<br>품질 관리 및 성과 최적화</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 확장 로드맵 -->
+    <div class="right-panel">
+      <div class="section-card" style="flex:1;">
+        <div class="section-title title-orange"><span class="s-icon icon-orange">&#x1F680;</span> 확장 로드맵</div>
+        <div class="roadmap-container">
+          <div class="roadmap-line"></div>
+          <div class="roadmap-phases">
+            <div class="rm-phase">
+              <div class="rm-dot rm-dot-blue"></div>
+              <div class="rm-label rm-label-blue">Phase 1</div>
+              <div class="rm-period">26.4 ~ 9월</div>
+              <div class="rm-card rm-card-blue">
+                <div class="rm-title">운전자보험 PoC</div>
+                <div class="rm-desc">6개월 집중 검증, 방법론 확립 및 성과 입증</div>
+                <div class="rm-tag tag-current">현재 제안</div>
+              </div>
+            </div>
+            <div class="rm-phase">
+              <div class="rm-dot rm-dot-green"></div>
+              <div class="rm-label rm-label-green">Phase 2</div>
+              <div class="rm-period">26.10 ~ 12월</div>
+              <div class="rm-card rm-card-green">
+                <div class="rm-title">자동차보험 / 화재보험 확대</div>
+                <div class="rm-desc">검증된 방법론 재적용, 주요 보종 확장</div>
+                <div class="rm-tag tag-expand">확대 적용</div>
+              </div>
+            </div>
+            <div class="rm-phase">
+              <div class="rm-dot rm-dot-orange"></div>
+              <div class="rm-label rm-label-orange">Phase 3</div>
+              <div class="rm-period">27.1월 ~</div>
+              <div class="rm-card rm-card-orange">
+                <div class="rm-title">전 보종 + AI 검색 자산 통합 관리</div>
+                <div class="rm-desc">전사 AI 가시성 통합 관리 체계 구축</div>
+                <div class="rm-tag tag-full">통합 관리</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">AEO/GEO 대시보드 솔루션</div>
+    <div class="footer-right">madup</div>
+  </div>
+  <div class="footer-bar"></div>
+</div>
+</body>
+</html>

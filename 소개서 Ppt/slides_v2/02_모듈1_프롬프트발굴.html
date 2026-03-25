@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모듈 1 - 프롬프트 발굴 프로세스</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --primary: #2C67F6;
+    --primary-dark: #1E4FD4;
+    --primary-light: #5A8BF8;
+    --sub-blue: #DEE8FB;
+    --sub-green: #62CD94;
+    --sub-green-light: #E8F8F0;
+    --text-black: #111111;
+    --text-dark: #2a2a2a;
+    --text-mid: #555555;
+    --text-gray: #888888;
+    --text-light: #bbbbbb;
+    --border: #e5e5e5;
+    --bg-light: #F5F8FF;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    background: #e8e8e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-black);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+
+  /* 헤더 영역 */
+  .header {
+    padding: 28px 56px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .module-badge {
+    display: inline-block;
+    background: var(--sub-blue);
+    color: var(--primary);
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--text-black);
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-gray);
+    font-weight: 300;
+  }
+
+  /* 메인 콘텐츠 */
+  .content {
+    display: flex;
+    gap: 24px;
+    padding: 14px 56px 0;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+  }
+
+  /* 왼쪽: 프로세스 플로우 */
+  .process-flow {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    box-shadow: var(--card-shadow);
+  }
+
+  .step + .step {
+    margin-top: 8px;
+  }
+
+  .step:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 4px 16px rgba(44,103,246,0.08);
+  }
+
+  .step-num {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    background: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .step-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+  }
+
+  .step-content p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* 오른쪽: 핵심 정보 */
+  .right-panel {
+    width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* AI 서비스별 질문 특성 카드 */
+  .ai-card {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .ai-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ai-card h4 .h4-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--sub-blue);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+
+  .ai-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .ai-item:last-child { margin-bottom: 0; }
+
+  .ai-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 36px;
+  }
+
+  .ai-logo.chatgpt { background: #10a37f; }
+  .ai-logo.gemini { background: #4285f4; }
+  .ai-logo.perplexity { background: #1a73e8; }
+
+  .ai-info .ai-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .ai-info .ai-desc {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  /* 여정별 프레임워크 */
+  .journey-card {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    flex: 1;
+    box-shadow: var(--card-shadow);
+  }
+
+  .journey-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sub-green);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .journey-card h4 .h4-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--sub-green-light);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+
+  .journey-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .journey-table th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-gray);
+    padding: 4px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .journey-table td {
+    font-size: 13px;
+    padding: 5px 10px;
+    color: var(--text-mid);
+    font-weight: 400;
+  }
+
+  .journey-table td:first-child {
+    font-weight: 700;
+    color: #2a9d5c;
+    white-space: nowrap;
+  }
+
+  .journey-table tr:nth-child(even) {
+    background: var(--sub-green-light);
+  }
+
+  .journey-table tr:nth-child(odd) {
+    background: #ffffff;
+  }
+
+  /* KPI 카드 */
+  .kpi-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .kpi-card {
+    flex: 1;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+    border-radius: 14px;
+    padding: 8px 10px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+  }
+
+  .kpi-value {
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-top: 6px;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  /* 하단 gradient bar */
+  .footer-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--sub-green));
+    flex-shrink: 0;
+  }
+
+  /* 푸터 */
+  .footer {
+    padding: 10px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .footer-left {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .footer-right {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="header">
+    <div class="module-badge">Module 1</div>
+    <div class="title">프롬프트 발굴 프로세스</div>
+    <div class="subtitle">시드 키워드에서 고정밀 프롬프트 자동 도출</div>
+  </div>
+
+  <div class="content">
+    <!-- 왼쪽: 4-Step 프로세스 -->
+    <div class="process-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>시드 키워드 + 보험 도메인 매핑</h3>
+          <p>삼성화재 제공 핵심 키워드 입력, 장기/일반/보종별 보험 도메인 매핑</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>AI 기반 다차원 프롬프트 자동 확장</h3>
+          <p>가입 여정별 × 질문 패턴별 × AI 서비스별 특성 반영하여 자동 확장</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>MADUP & 고객사 검수</h3>
+          <p>프롬프트 품질 및 비즈니스 적합성 검토, 중복/불필요 항목 제거</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>최종 프롬프트 확정</h3>
+          <p>검수 완료된 프롬프트만 트래킹 대상으로 전달, 미검수 항목 측정 제외</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 오른쪽 -->
+    <div class="right-panel">
+      <div class="ai-card">
+        <h4><span class="h4-icon">⚡</span> AI 서비스별 질문 특성 반영</h4>
+        <div class="ai-item">
+          <div class="ai-logo chatgpt">GPT</div>
+          <div class="ai-info">
+            <div class="ai-name">ChatGPT</div>
+            <div class="ai-desc">대화형/상황형 강화 — "~인 사람한테 뭐가 좋아?"</div>
+          </div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-logo gemini">G</div>
+          <div class="ai-info">
+            <div class="ai-name">Gemini</div>
+            <div class="ai-desc">비교형 강화 — "~비교해줘", "~차이가 뭐야?"</div>
+          </div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-logo perplexity">P</div>
+          <div class="ai-info">
+            <div class="ai-name">Perplexity</div>
+            <div class="ai-desc">팩트 확인형 강화 — "~가격 얼마야?", "~보장범위?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-card">
+        <h4><span class="h4-icon">&#x27A1;</span> 가입 여정별 프롬프트 확장 프레임워크</h4>
+        <table class="journey-table">
+          <thead>
+            <tr><th>가입 여정</th><th>설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>정보탐색</td><td>개념 이해</td></tr>
+            <tr><td>비교검토</td><td>선택지 비교</td></tr>
+            <tr><td>계산&amp;설계</td><td>보험료 확인</td></tr>
+            <tr><td>신청&amp;체결</td><td>가입 실행</td></tr>
+            <tr><td>사후관리</td><td>청구/변경</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-value">200+</div>
+          <div class="kpi-label">최종 프롬프트 수</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">5단계</div>
+          <div class="kpi-label">가입 여정 전체 커버</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">6개</div>
+          <div class="kpi-label">AI 서비스 맞춤 대응</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">AEO/GEO 대시보드 솔루션</div>
+    <div class="footer-right">madup</div>
+  </div>
+  <div class="footer-bar"></div>
+</div>
+</body>
+</html>
