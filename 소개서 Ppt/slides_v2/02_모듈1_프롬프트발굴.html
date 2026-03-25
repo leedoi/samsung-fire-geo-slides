@@ -152,6 +152,11 @@
     font-weight: 400;
   }
 
+  .step-content p strong {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
   /* 오른쪽: 핵심 정보 */
   .right-panel {
     width: 440px;
@@ -214,20 +219,41 @@
   }
 
   .ai-logo.chatgpt { background: #10a37f; }
+  .ai-logo.claude { background: #D4A574; }
   .ai-logo.gemini { background: #4285f4; }
   .ai-logo.perplexity { background: #1a73e8; }
+  .ai-logo.google { background: #EA4335; }
+  .ai-logo.naver { background: #03C75A; }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+
+  .ai-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+  }
 
   .ai-info .ai-name {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--text-dark);
+    white-space: nowrap;
   }
 
   .ai-info .ai-desc {
-    font-size: 12px;
+    font-size: 10px;
     color: var(--text-gray);
-    margin-top: 3px;
+    margin-top: 2px;
     font-weight: 400;
+    white-space: nowrap;
   }
 
   /* 여정별 프레임워크 */
@@ -276,10 +302,11 @@
   }
 
   .journey-table td {
-    font-size: 13px;
+    font-size: 12px;
     padding: 5px 10px;
     color: var(--text-mid);
     font-weight: 400;
+    white-space: nowrap;
   }
 
   .journey-table td:first-child {
@@ -368,7 +395,7 @@
   </div>
 
   <div class="content">
-    <!-- 왼쪽: 4-Step 프로세스 -->
+    <!-- 왼쪽: 4-Step 프로세스 (흐름 중심) -->
     <div class="process-flow">
       <div class="step">
         <div class="step-num">1</div>
@@ -377,11 +404,11 @@
           <p>삼성화재 제공 핵심 키워드 입력, 장기/일반/보종별 보험 도메인 매핑</p>
         </div>
       </div>
-      <div class="step">
+      <div class="step step-expand">
         <div class="step-num">2</div>
         <div class="step-content">
-          <h3>AI 기반 다차원 프롬프트 자동 확장</h3>
-          <p>가입 여정별 × 질문 패턴별 × AI 서비스별 특성 반영하여 자동 확장</p>
+          <h3>다차원 프롬프트 자동 확장</h3>
+          <p><strong>6개 AI 서비스</strong> × <strong>5단계 가입 여정</strong> × 질문 패턴별 특성 반영하여 자동 확장</p>
         </div>
       </div>
       <div class="step">
@@ -394,68 +421,40 @@
       <div class="step">
         <div class="step-num">4</div>
         <div class="step-content">
-          <h3>최종 프롬프트 확정</h3>
-          <p>검수 완료된 프롬프트만 트래킹 대상으로 전달, 미검수 항목 측정 제외</p>
+          <h3>최종 프롬프트 확정 → 200개+</h3>
+          <p>검수 완료된 프롬프트만 트래킹 대상으로 전달</p>
         </div>
       </div>
     </div>
 
-    <!-- 오른쪽 -->
+    <!-- 오른쪽: Step 2 상세 (AI 서비스 × 가입 여정) -->
     <div class="right-panel">
       <div class="ai-card">
-        <h4><span class="h4-icon">⚡</span> AI 서비스별 질문 특성 반영</h4>
-        <div class="ai-item">
-          <div class="ai-logo chatgpt">GPT</div>
-          <div class="ai-info">
-            <div class="ai-name">ChatGPT</div>
-            <div class="ai-desc">대화형/상황형 강화 — "~인 사람한테 뭐가 좋아?"</div>
-          </div>
-        </div>
-        <div class="ai-item">
-          <div class="ai-logo gemini">G</div>
-          <div class="ai-info">
-            <div class="ai-name">Gemini</div>
-            <div class="ai-desc">비교형 강화 — "~비교해줘", "~차이가 뭐야?"</div>
-          </div>
-        </div>
-        <div class="ai-item">
-          <div class="ai-logo perplexity">P</div>
-          <div class="ai-info">
-            <div class="ai-name">Perplexity</div>
-            <div class="ai-desc">팩트 확인형 강화 — "~가격 얼마야?", "~보장범위?"</div>
-          </div>
+        <h4><span class="h4-icon">⚡</span> Step 2 상세 — 6개 AI 서비스별 질문 특성</h4>
+        <div class="ai-grid">
+          <div class="ai-chip"><div class="ai-logo chatgpt">GPT</div><div class="ai-info"><div class="ai-name">ChatGPT</div><div class="ai-desc">대화형/상황형</div></div></div>
+          <div class="ai-chip"><div class="ai-logo claude">C</div><div class="ai-info"><div class="ai-name">Claude</div><div class="ai-desc">분석형/구조화</div></div></div>
+          <div class="ai-chip"><div class="ai-logo gemini">G</div><div class="ai-info"><div class="ai-name">Gemini</div><div class="ai-desc">비교형</div></div></div>
+          <div class="ai-chip"><div class="ai-logo perplexity">P</div><div class="ai-info"><div class="ai-name">Perplexity</div><div class="ai-desc">팩트 확인형</div></div></div>
+          <div class="ai-chip"><div class="ai-logo google">AIO</div><div class="ai-info"><div class="ai-name">구글 AI Overview</div><div class="ai-desc">검색 연동형</div></div></div>
+          <div class="ai-chip"><div class="ai-logo naver">N</div><div class="ai-info"><div class="ai-name">네이버 AI 브리핑</div><div class="ai-desc">국내 검색 특화</div></div></div>
         </div>
       </div>
 
       <div class="journey-card">
-        <h4><span class="h4-icon">&#x27A1;</span> 가입 여정별 프롬프트 확장 프레임워크</h4>
+        <h4><span class="h4-icon">&#x27A1;</span> Step 2 상세 — 5단계 가입 여정 커버</h4>
         <table class="journey-table">
           <thead>
-            <tr><th>가입 여정</th><th>설명</th></tr>
+            <tr><th>가입 여정</th><th>설명</th><th>프롬프트 예시</th></tr>
           </thead>
           <tbody>
-            <tr><td>정보탐색</td><td>개념 이해</td></tr>
-            <tr><td>비교검토</td><td>선택지 비교</td></tr>
-            <tr><td>계산&amp;설계</td><td>보험료 확인</td></tr>
-            <tr><td>신청&amp;체결</td><td>가입 실행</td></tr>
-            <tr><td>사후관리</td><td>청구/변경</td></tr>
+            <tr><td>정보탐색</td><td>개념 이해</td><td style="color:var(--text-gray); font-size:11px;">"운전자보험이 뭐야?"</td></tr>
+            <tr><td>비교검토</td><td>선택지 비교</td><td style="color:var(--text-gray); font-size:11px;">"운전자보험 비교해줘"</td></tr>
+            <tr><td>계산&amp;설계</td><td>보험료 확인</td><td style="color:var(--text-gray); font-size:11px;">"30대 운전자보험 얼마?"</td></tr>
+            <tr><td>신청&amp;체결</td><td>가입 실행</td><td style="color:var(--text-gray); font-size:11px;">"온라인 가입 방법"</td></tr>
+            <tr><td>사후관리</td><td>청구/변경</td><td style="color:var(--text-gray); font-size:11px;">"보험금 청구 절차"</td></tr>
           </tbody>
         </table>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi-card">
-          <div class="kpi-value">200+</div>
-          <div class="kpi-label">최종 프롬프트 수</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">5단계</div>
-          <div class="kpi-label">가입 여정 전체 커버</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-value">6개</div>
-          <div class="kpi-label">AI 서비스 맞춤 대응</div>
-        </div>
       </div>
     </div>
   </div>

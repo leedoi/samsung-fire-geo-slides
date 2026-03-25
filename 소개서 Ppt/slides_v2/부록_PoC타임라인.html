@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부록 - PoC 6개월 타임라인</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --primary: #2C67F6;
+    --primary-dark: #1E4FD4;
+    --sub-blue: #DEE8FB;
+    --sub-green: #62CD94;
+    --sub-green-light: #E8F8F0;
+    --text-black: #111111;
+    --text-dark: #2a2a2a;
+    --text-mid: #555555;
+    --text-gray: #888888;
+    --text-light: #bbbbbb;
+    --bg-light: #F5F8FF;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    background: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-black);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    padding: 28px 56px 0;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #FFF3E0;
+    color: #E68A00;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--text-black);
+    margin-bottom: 4px;
+  }
+
+  .title .blue { color: var(--primary); }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-gray);
+    font-weight: 300;
+  }
+
+  .content {
+    flex: 1;
+    padding: 14px 56px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  /* 타임라인 테이블 */
+  .tl-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .tl-table th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-gray);
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 2px solid #e5e5e5;
+    white-space: nowrap;
+  }
+
+  .tl-table th:first-child { width: 90px; }
+  .tl-table th:nth-child(2) { width: auto; }
+  .tl-table th:nth-child(3) { width: 110px; }
+  .tl-table th:nth-child(4) { width: 140px; }
+
+  .tl-table td {
+    font-size: 12px;
+    padding: 10px 10px;
+    color: var(--text-mid);
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+
+  .tl-table tr:last-child td { border-bottom: none; }
+
+  .month-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .month-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    min-width: 8px;
+  }
+
+  .dot-prep { background: var(--primary); }
+  .dot-prod { background: var(--sub-green); }
+  .dot-wrap { background: #E68A00; }
+
+  .month-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-dark);
+    white-space: nowrap;
+  }
+
+  .month-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-gray);
+  }
+
+  .activity-cell {
+    font-size: 11.5px;
+    color: var(--text-mid);
+    white-space: nowrap;
+  }
+
+  .content-cell {
+    white-space: nowrap;
+  }
+
+  .content-num {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .content-note {
+    font-size: 11px;
+    color: var(--text-gray);
+  }
+
+  .milestone-cell {
+    white-space: nowrap;
+  }
+
+  .ms-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .ms-blue { background: var(--sub-blue); color: var(--primary); }
+  .ms-green { background: var(--sub-green-light); color: #2a9d5c; }
+  .ms-orange { background: #FFF3E0; color: #E68A00; }
+
+  /* 하단 요약 */
+  .summary-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .summary-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+  }
+
+  .summary-label {
+    font-size: 11px;
+    color: var(--text-gray);
+    white-space: nowrap;
+  }
+
+  .summary-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  /* 푸터 */
+  .footer {
+    padding: 10px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left { font-size: 11px; color: var(--text-light); }
+  .footer-right { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--text-light); font-weight: 600; letter-spacing: 0.5px; }
+
+  .footer-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--sub-green));
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="header">
+    <div class="badge">APPENDIX</div>
+    <div class="title">PoC <span class="blue">6개월 타임라인</span></div>
+    <div class="subtitle">26.4월 ~ 9월 — 운전자보험 PoC 월별 주요 활동 및 마일스톤</div>
+  </div>
+
+  <div class="content">
+    <table class="tl-table">
+      <thead>
+        <tr>
+          <th>월</th>
+          <th>주요 활동</th>
+          <th>콘텐츠</th>
+          <th>마일스톤</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="month-cell"><div class="month-dot dot-prep"></div><div><div class="month-label">M1 <span class="month-sub">4월</span></div></div></div></td>
+          <td class="activity-cell">쿼리 200개 확정 + 6개 AI 베이스라인(3,600회) + 블로그 채널 구축 + 시스템 개발</td>
+          <td class="content-cell"><span class="content-num">0건</span> <span class="content-note">(준비)</span></td>
+          <td class="milestone-cell"><span class="ms-tag ms-blue">베이스라인 리포트</span></td>
+        </tr>
+        <tr>
+          <td><div class="month-cell"><div class="month-dot dot-prod"></div><div><div class="month-label">M2 <span class="month-sub">5월</span></div></div></div></td>
+          <td class="activity-cell">콘텐츠 8건 제작 + 심의 + 1차 발행</td>
+          <td class="content-cell"><span class="content-num">8건</span></td>
+          <td class="milestone-cell"><span class="ms-tag ms-green">1차 발행</span></td>
+        </tr>
+        <tr>
+          <td><div class="month-cell"><div class="month-dot dot-prod"></div><div><div class="month-label">M3 <span class="month-sub">6월</span></div></div></div></td>
+          <td class="activity-cell">콘텐츠 8건 + 1차 성과 측정</td>
+          <td class="content-cell"><span class="content-num">8건</span></td>
+          <td class="milestone-cell"><span class="ms-tag ms-green">1차 성과 리포트</span></td>
+        </tr>
+        <tr>
+          <td><div class="month-cell"><div class="month-dot dot-prod"></div><div><div class="month-label">M4 <span class="month-sub">7월</span></div></div></div></td>
+          <td class="activity-cell">콘텐츠 8건 + 기존 콘텐츠 보강 + AI 답변 추이 분석</td>
+          <td class="content-cell"><span class="content-num">8건</span> <span class="content-note">+ 보강</span></td>
+          <td class="milestone-cell"><span class="ms-tag ms-orange">중간 점검 리포트</span></td>
+        </tr>
+        <tr>
+          <td><div class="month-cell"><div class="month-dot dot-prod"></div><div><div class="month-label">M5 <span class="month-sub">8월</span></div></div></div></td>
+          <td class="activity-cell">약점 주제 집중 + 2차 성과 측정 + 대시보드 고도화</td>
+          <td class="content-cell"><span class="content-num">8건</span></td>
+          <td class="milestone-cell"><span class="ms-tag ms-green">2차 성과 리포트</span></td>
+        </tr>
+        <tr>
+          <td><div class="month-cell"><div class="month-dot dot-wrap"></div><div><div class="month-label">M6 <span class="month-sub">9월</span></div></div></div></td>
+          <td class="activity-cell">최종 성과 리포트 + 내재화 방법론 + 확대 전략</td>
+          <td class="content-cell"><span class="content-num">4건</span> <span class="content-note">(마무리)</span></td>
+          <td class="milestone-cell"><span class="ms-tag ms-orange">최종 보고서</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-row">
+      <div class="summary-card"><div class="summary-label">신규 콘텐츠</div><div class="summary-value">36건+</div></div>
+      <div class="summary-card"><div class="summary-label">보강/업데이트</div><div class="summary-value">M4~</div></div>
+      <div class="summary-card"><div class="summary-label">발행 사이클</div><div class="summary-value">주 2건</div></div>
+      <div class="summary-card"><div class="summary-label">성과 리포트</div><div class="summary-value">월간 4회 + 최종 1회</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">AEO/GEO 대시보드 솔루션</div>
+    <div class="footer-right">madup</div>
+  </div>
+  <div class="footer-bar"></div>
+</div>
+</body>
+</html>

@@ -86,8 +86,9 @@
   /* 메인 콘텐츠 */
   .content {
     display: flex;
-    gap: 24px;
-    padding: 14px 56px 0;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 56px 0;
     position: relative;
     z-index: 2;
     flex: 1;
@@ -457,6 +458,80 @@
     font-weight: 700;
   }
 
+  /* KPI 한 줄 */
+  .kpi-row {
+    display: flex;
+    gap: 14px;
+  }
+
+  .kpi-card {
+    flex: 1;
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 14px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+  }
+
+  .kpi-value {
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .kpi-unit { font-size: 18px; }
+
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-top: 8px;
+  }
+
+  .kpi-highlight {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .kpi-highlight .kpi-value { color: #fff; }
+  .kpi-highlight .kpi-label { color: rgba(255,255,255,0.75); }
+
+  /* AI 6개 한 줄 */
+  .ai-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .ai-chip {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+  }
+
+  .ai-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    min-width: 28px;
+  }
+
+  .ai-chip-info { flex: 1; }
+  .ai-chip-name { font-size: 11px; font-weight: 700; color: var(--text-dark); white-space: nowrap; }
+  .ai-chip-tag { font-size: 10px; color: var(--primary); font-weight: 600; white-space: nowrap; }
+
   /* 푸터 */
   .footer-bar {
     height: 4px;
@@ -502,148 +577,95 @@
   </div>
 
   <div class="content">
-    <!-- 왼쪽: Before/After + AI 노출 -->
-    <div class="left-panel">
 
-      <!-- Before / After -->
-      <div class="section-card">
-        <div class="section-title title-primary"><span class="s-icon icon-blue">&#x1F504;</span> GEO 적용 전 vs 후</div>
-        <div class="ba-row">
-          <div class="ba-card ba-before">
-            <div class="ba-label">BEFORE</div>
-            <div class="ba-list">
-              <div class="ba-item">AI 검색 시 브랜드 콘텐츠 노출 0건</div>
-              <div class="ba-item">정보 탐색 단계에서 이탈</div>
-              <div class="ba-item">경쟁사 정보만 AI 답변에 반영</div>
-            </div>
-          </div>
-          <div class="ba-arrow">→</div>
-          <div class="ba-card ba-after">
-            <div class="ba-label">AFTER</div>
-            <div class="ba-list">
-              <div class="ba-item">6개 AI 플랫폼에서 공식 콘텐츠 인용</div>
-              <div class="ba-item">브랜드+일반 키워드 모두 노출</div>
-              <div class="ba-item">공식 블로그가 AI 출처로 표기</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ai-grid">
-          <div class="ai-chip">
-            <div class="ai-logo logo-naver">N</div>
-            <div class="ai-chip-info">
-              <div class="ai-chip-name">네이버 AI</div>
-              <div class="ai-chip-tag">콘텐츠 반영</div>
-            </div>
-          </div>
-          <div class="ai-chip">
-            <div class="ai-logo logo-google">G</div>
-            <div class="ai-chip-info">
-              <div class="ai-chip-name">구글 AI Overview</div>
-              <div class="ai-chip-tag">콘텐츠 인용</div>
-            </div>
-          </div>
-          <div class="ai-chip">
-            <div class="ai-logo logo-chatgpt">GPT</div>
-            <div class="ai-chip-info">
-              <div class="ai-chip-name">ChatGPT</div>
-              <div class="ai-chip-tag">1순위 추천</div>
-            </div>
-          </div>
-          <div class="ai-chip">
-            <div class="ai-logo logo-perplexity">P</div>
-            <div class="ai-chip-info">
-              <div class="ai-chip-name">Perplexity</div>
-              <div class="ai-chip-tag">직접 인용</div>
-            </div>
-          </div>
-          <div class="ai-chip">
-            <div class="ai-logo logo-clova">C</div>
-            <div class="ai-chip-info">
-              <div class="ai-chip-name">클로바X</div>
-              <div class="ai-chip-tag">출처 표기</div>
-            </div>
-          </div>
-          <div class="ai-chip">
-            <div class="ai-logo logo-wrtn">W</div>
-            <div class="ai-chip-info">
-              <div class="ai-chip-name">뤼튼</div>
-              <div class="ai-chip-tag">콘텐츠 참조</div>
-            </div>
-          </div>
-        </div>
+    <!-- Key Results 한 줄 -->
+    <div class="kpi-row">
+      <div class="kpi-card kpi-highlight">
+        <div class="kpi-value">129<span class="kpi-unit">%</span></div>
+        <div class="kpi-label">KPI 대비 DB 수집률</div>
       </div>
-
-      <!-- 콘텐츠 2차 활용 -->
-      <div class="section-card">
-        <div class="section-title title-green"><span class="s-icon icon-green">&#x1F504;</span> One Source, Multi Use</div>
-        <div class="reuse-row">
-          <div class="reuse-chip">
-            <div class="reuse-num">1</div>
-            <div class="reuse-text">네이버 블로그</div>
-          </div>
-          <div class="reuse-chip">
-            <div class="reuse-num">2</div>
-            <div class="reuse-text">검색 광고 랜딩</div>
-          </div>
-          <div class="reuse-chip">
-            <div class="reuse-num">3</div>
-            <div class="reuse-text">이미지 광고 소재</div>
-          </div>
-          <div class="reuse-chip">
-            <div class="reuse-num">4</div>
-            <div class="reuse-text">CRM 알림톡</div>
-          </div>
-        </div>
+      <div class="kpi-card">
+        <div class="kpi-value" style="color: var(--sub-green);">-23<span class="kpi-unit">%</span></div>
+        <div class="kpi-label">직전 대비 CPA 개선</div>
       </div>
-
+      <div class="kpi-card">
+        <div class="kpi-value">6<span class="kpi-unit">개</span></div>
+        <div class="kpi-label">AI 플랫폼 동시 노출</div>
+      </div>
     </div>
 
-    <!-- 오른쪽: KPI + 인사이트 -->
-    <div class="right-panel">
-
-      <!-- KPI -->
-      <div class="section-card">
-        <div class="section-title title-primary"><span class="s-icon icon-blue">&#x1F4C8;</span> Key Results</div>
-        <div class="kpi-grid">
-          <div class="kpi-card kpi-highlight">
-            <div class="kpi-value">129<span class="kpi-unit">%</span></div>
-            <div class="kpi-label">KPI 대비<br>DB 수집률</div>
+    <!-- AI 플랫폼별 노출 현황 - 6개 한 줄 -->
+    <div class="section-card">
+      <div class="section-title title-primary"><span class="s-icon icon-blue">&#x1F4E1;</span> AI 플랫폼별 노출 현황</div>
+      <div class="ai-row">
+        <div class="ai-chip">
+          <div class="ai-logo logo-naver">N</div>
+          <div class="ai-chip-info">
+            <div class="ai-chip-name">네이버 AI</div>
+            <div class="ai-chip-tag">콘텐츠 반영</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-value" style="color: var(--sub-green);">-23<span class="kpi-unit">%</span></div>
-            <div class="kpi-label">직전 대비<br>CPA 개선</div>
+        </div>
+        <div class="ai-chip">
+          <div class="ai-logo logo-google">G</div>
+          <div class="ai-chip-info">
+            <div class="ai-chip-name">구글 AI Overview</div>
+            <div class="ai-chip-tag">콘텐츠 인용</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-value">6<span class="kpi-unit">개</span></div>
-            <div class="kpi-label">AI 플랫폼<br>동시 노출</div>
+        </div>
+        <div class="ai-chip">
+          <div class="ai-logo logo-chatgpt">GPT</div>
+          <div class="ai-chip-info">
+            <div class="ai-chip-name">ChatGPT</div>
+            <div class="ai-chip-tag">1순위 추천</div>
+          </div>
+        </div>
+        <div class="ai-chip">
+          <div class="ai-logo logo-perplexity">P</div>
+          <div class="ai-chip-info">
+            <div class="ai-chip-name">Perplexity</div>
+            <div class="ai-chip-tag">직접 인용</div>
+          </div>
+        </div>
+        <div class="ai-chip">
+          <div class="ai-logo logo-clova">C</div>
+          <div class="ai-chip-info">
+            <div class="ai-chip-name">클로바X</div>
+            <div class="ai-chip-tag">출처 표기</div>
+          </div>
+        </div>
+        <div class="ai-chip">
+          <div class="ai-logo logo-wrtn">W</div>
+          <div class="ai-chip-info">
+            <div class="ai-chip-name">뤼튼</div>
+            <div class="ai-chip-tag">콘텐츠 참조</div>
           </div>
         </div>
       </div>
-
-      <!-- 성과 상세 -->
-      <div class="section-card">
-        <div class="section-title title-green"><span class="s-icon icon-green">&#x2705;</span> 주요 성과 상세</div>
-        <div class="result-list">
-          <div class="result-item">
-            <div class="result-icon icon-blue">&#x1F4F1;</div>
-            <div class="result-text"><strong>네이티브 피드 광고</strong> — 앱/웹 전환 + 리드폼 동시 운영</div>
-            <div class="result-badge">DB 129%</div>
-          </div>
-          <div class="result-item">
-            <div class="result-icon icon-green">&#x1F4DD;</div>
-            <div class="result-text"><strong>GEO 콘텐츠</strong> — AI 채널 통해 자연유입 확보</div>
-            <div class="result-badge">6개 채널</div>
-          </div>
-          <div class="result-item">
-            <div class="result-icon" style="background: #FFF3E0;">&#x1F50D;</div>
-            <div class="result-text"><strong>브랜드+일반 키워드</strong> 모두 AI 답변 내 노출</div>
-            <div class="result-badge">상위 노출</div>
-          </div>
-        </div>
-      </div>
-
     </div>
+
+    <!-- One Source, Multi Use -->
+    <div class="section-card">
+      <div class="section-title title-green"><span class="s-icon icon-green">&#x1F504;</span> One Source, Multi Use</div>
+      <div class="reuse-row">
+        <div class="reuse-chip">
+          <div class="reuse-num">1</div>
+          <div class="reuse-text">네이버 블로그 재가공</div>
+        </div>
+        <div class="reuse-chip">
+          <div class="reuse-num">2</div>
+          <div class="reuse-text">구글/네이버 검색 랜딩 활용</div>
+        </div>
+        <div class="reuse-chip">
+          <div class="reuse-num">3</div>
+          <div class="reuse-text">이미지 콘텐츠 → 광고 소재</div>
+        </div>
+        <div class="reuse-chip">
+          <div class="reuse-num">4</div>
+          <div class="reuse-text">단계별 CRM 알림톡</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div class="footer">

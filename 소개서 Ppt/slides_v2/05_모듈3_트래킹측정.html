@@ -249,6 +249,24 @@
     margin-bottom: 4px;
   }
 
+  .platform-summary {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .platform-chip {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+  }
+
   .platform-tag {
     display: inline-block;
     font-size: 11px;
@@ -373,7 +391,7 @@
           </div>
           <div class="measure-card">
             <div class="measure-label">측정 방식</div>
-            <div class="measure-text">노출 확률 산정 (0%/33%/67%/100%) → 검수 완료일부터 기준선 측정 시작</div>
+            <div class="measure-text">노출 확률 산정 → 검수 완료일부터 기준선 측정 시작</div>
           </div>
           <div class="measure-card">
             <div class="measure-label">측정 주기</div>
@@ -416,21 +434,21 @@
         </div>
       </div>
       <div class="section-card dual-measure">
-        <div class="section-title title-primary"><span class="s-icon icon-blue">🔗</span> 이중 측정 구조 — 매드업 차별점</div>
+        <div class="section-title title-primary"><span class="s-icon icon-blue">🔗</span> 이중 측정 구조</div>
         <div class="dual-row">
           <div class="dual-item">
             <div class="dual-label">AI Referrer 직접 추적</div>
-            <div class="dual-desc">커버리지 40~60%</div>
+            <div class="dual-desc">GA4 기반 AI 유입 식별</div>
           </div>
           <div class="dual-plus">+</div>
           <div class="dual-item">
             <div class="dual-label">GEO 블로그 UTM 경유</div>
-            <div class="dual-desc">커버리지 ~100%</div>
+            <div class="dual-desc">블로그 경유 유입 추적</div>
           </div>
           <div class="dual-arrow">→</div>
           <div class="dual-result">
             <div class="dual-label">AI 유입 전환</div>
-            <div class="dual-desc">약 70~85% 포착</div>
+            <div class="dual-desc">이중 구조로 포착</div>
           </div>
         </div>
       </div>
@@ -441,28 +459,15 @@
     <div class="right-panel">
 
       <div class="section-card" style="flex:1;">
-        <div class="section-title title-green"><span class="s-icon icon-green">🤖</span> AI 플랫폼별 측정 특성</div>
+        <div class="section-title title-green"><span class="s-icon icon-green">🤖</span> AI 플랫폼별 성과 추적</div>
+        <div class="platform-summary">AI 답변 내 브랜드 노출, 출처 인용 여부, 언급 순위, 경쟁사 노출 현황 추적</div>
         <div class="platform-grid">
-          <div class="platform-card">
-            <div class="platform-name">Gemini / Claude</div>
-            <div class="platform-desc">변동성 낮음 — 콘텐츠 발행 전후 비교로 개선 효과 측정에 적합</div>
-            <div class="platform-tag tag-stable">개선 효과 측정</div>
-          </div>
-          <div class="platform-card">
-            <div class="platform-name">ChatGPT / Perplexity</div>
-            <div class="platform-desc">변동성 높음 — 토픽 클러스터 단위 평균으로 추이 판단</div>
-            <div class="platform-tag tag-volatile">클러스터 평균</div>
-          </div>
-          <div class="platform-card">
-            <div class="platform-name">Perplexity</div>
-            <div class="platform-desc">블로그 출처에 가장 민감 — GEO 콘텐츠 효과가 가장 빨리 나타남</div>
-            <div class="platform-tag tag-fast">GEO 효과 최우선</div>
-          </div>
-          <div class="platform-card">
-            <div class="platform-name">Google AIO</div>
-            <div class="platform-desc">도메인 권위 기반 인용 — SEO 구조 최적화가 핵심</div>
-            <div class="platform-tag tag-seo">SEO 구조 핵심</div>
-          </div>
+          <div class="platform-chip">ChatGPT</div>
+          <div class="platform-chip">Claude</div>
+          <div class="platform-chip">Gemini</div>
+          <div class="platform-chip">Perplexity</div>
+          <div class="platform-chip">구글 AI Overview</div>
+          <div class="platform-chip">네이버 AI 브리핑</div>
         </div>
       </div>
 

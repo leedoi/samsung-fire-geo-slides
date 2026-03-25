@@ -262,19 +262,12 @@
   }
 
   .strategy-name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--text-dark);
-    margin-bottom: 2px;
     line-height: 1.3;
     white-space: nowrap;
-  }
-
-  .strategy-desc {
-    font-size: 11px;
-    color: var(--text-gray);
-    line-height: 1.4;
-    margin-top: 2px;
+    word-break: keep-all;
   }
 
   /* 오른쪽 */
@@ -367,9 +360,11 @@
   .exec-info { flex: 1; }
 
   .exec-name {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--text-dark);
+    white-space: nowrap;
+    word-break: keep-all;
   }
 
   .exec-desc {
@@ -377,6 +372,8 @@
     color: var(--text-gray);
     margin-top: 2px;
     line-height: 1.4;
+    white-space: nowrap;
+    word-break: keep-all;
   }
 
   /* 타임라인 + 속도감 강조 */
@@ -516,18 +513,15 @@
         <div class="strategy-grid">
           <div class="strategy-item">
             <div class="strategy-num">1</div>
-            <div class="strategy-name">실제 인터뷰로 질문 수집</div>
-            <div class="strategy-desc">예비 지원자들이 실제로 묻는 질문을 직접 수집</div>
+            <div class="strategy-name">지점장 경험 인터뷰 기반 콘텐츠 선정</div>
           </div>
           <div class="strategy-item">
             <div class="strategy-num">2</div>
-            <div class="strategy-name">검색 데이터로 키워드 검증</div>
-            <div class="strategy-desc">브랜드 유입 키워드 및 탐색형 검색어 확인</div>
+            <div class="strategy-name">검색 데이터로 콘텐츠 키워드 선정</div>
           </div>
           <div class="strategy-item">
             <div class="strategy-num">3</div>
-            <div class="strategy-name">SEO + GEO 동시 설계</div>
-            <div class="strategy-desc">검색엔진과 AI 검색 모두 노출 구조 설계</div>
+            <div class="strategy-name">SEO + GEO 콘텐츠 발행</div>
           </div>
         </div>
       </div>
@@ -537,56 +531,49 @@
     <!-- 오른쪽: 실행 내용 -->
     <div class="right-panel">
 
-      <div class="section-card">
-        <div class="section-title title-green"><span class="s-icon icon-green">&#x1F4DD;</span> 콘텐츠 설계 — 3가지 시리즈</div>
-        <div class="content-cat">
-          <div class="cat-card cat-factcheck">
-            <div class="cat-icon">&#x2714;</div>
-            <div class="cat-name">팩트체크</div>
-            <div class="cat-desc">총 6편<br>의심 해소</div>
-          </div>
-          <div class="cat-card cat-interview">
-            <div class="cat-icon">&#x1F3A4;</div>
-            <div class="cat-name">인터뷰</div>
-            <div class="cat-desc">실제 사례<br>현실 후기</div>
-          </div>
-          <div class="cat-card cat-moneyblog">
-            <div class="cat-icon">&#x1F4B0;</div>
-            <div class="cat-name">머니로그</div>
-            <div class="cat-desc">부업/재테크<br>일반 유입</div>
-          </div>
-        </div>
-      </div>
-
       <div class="section-card" style="flex:1;">
-        <div class="section-title title-primary"><span class="s-icon icon-blue">&#x2699;</span> SEO/GEO 실행 항목</div>
+        <div class="section-title title-primary"><span class="s-icon icon-blue">&#x2699;</span> SEO/GEO 콘텐츠 실행 항목</div>
         <div class="exec-list">
-          <div class="exec-item">
-            <div class="exec-icon icon-blue">&#x1F310;</div>
-            <div class="exec-info">
-              <div class="exec-name">워드프레스 블로그 + 브랜드 사이트 구축</div>
-              <div class="exec-desc">서브디렉토리 방식 블로그, 상호 내부링크</div>
-            </div>
-          </div>
           <div class="exec-item">
             <div class="exec-icon icon-green">&#x1F4CA;</div>
             <div class="exec-info">
               <div class="exec-name">E-E-A-T 기반 고신뢰 콘텐츠 제작</div>
-              <div class="exec-desc">실제 수익 사례, 검증 가능한 데이터 활용</div>
+              <div class="exec-desc">실제 통계 자료 등 활용</div>
+            </div>
+          </div>
+          <div class="exec-item">
+            <div class="exec-icon icon-blue">&#x1F3F7;</div>
+            <div class="exec-info">
+              <div class="exec-name">브랜드 정보 일관성 확보</div>
+              <div class="exec-desc">콘텐츠 하단 브랜드 소개 섹션 추가 및 정보 통일화</div>
             </div>
           </div>
           <div class="exec-item">
             <div class="exec-icon icon-orange">&#x1F916;</div>
             <div class="exec-info">
-              <div class="exec-name">AI 검색 최적화 (GEO)</div>
-              <div class="exec-desc">Q&A 섹션, FAQ 스키마, 구조화 요약문</div>
+              <div class="exec-name">생성형 검색 대응</div>
+              <div class="exec-desc">구조화된 요약문, FAQ 스키마, Q&A 섹션 등</div>
             </div>
           </div>
           <div class="exec-item">
-            <div class="exec-icon" style="background: #FDE8EF;">&#x1F517;</div>
+            <div class="exec-icon" style="background: #E8F0FE;">&#x1F517;</div>
             <div class="exec-info">
-              <div class="exec-name">테크니컬 SEO 전면 세팅</div>
-              <div class="exec-desc">타이틀, H태그, URL, 이미지 ALT, OG태그</div>
+              <div class="exec-name">내부 링크 설정</div>
+              <div class="exec-desc">논리적 콘텐츠 연결 구조 설정</div>
+            </div>
+          </div>
+          <div class="exec-item">
+            <div class="exec-icon" style="background: #FFF3E0;">&#x1F50D;</div>
+            <div class="exec-info">
+              <div class="exec-name">콘텐츠 키워드 및 이미지 설정 등</div>
+              <div class="exec-desc">타겟 프롬프트에 최적화된 키워드 및 이미지 노출</div>
+            </div>
+          </div>
+          <div class="exec-item">
+            <div class="exec-icon" style="background: #FDE8EF;">&#x2699;</div>
+            <div class="exec-info">
+              <div class="exec-name">테크니컬 작업</div>
+              <div class="exec-desc">타이틀, H태그, URL 구조, 이미지 ALT, OG태그, 목차 등 세팅</div>
             </div>
           </div>
         </div>
